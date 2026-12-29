@@ -1,17 +1,22 @@
 import { useEffect, useState } from "react";
-import { fetchStudents,deleteStudent } from "../services/studentService";
+import { fetchStudents,deleteStudent, logout } from "../services/studentService";
 import { Delete, Edit2, Eye, Trash } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 function Students() {
      const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
-
+const navigate = useNavigate()
+const handleLogout = ()=>{
+  logout()
+  alert("Logging out")
+  navigate('/login')
+}
   useEffect(() => {
     fetchStudents()
       .then(setStudents)
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, [students]);
+  }, []);
   const handleDeleteStudent = async (id) => {
   try {
     await deleteStudent(id);
@@ -27,8 +32,10 @@ function Students() {
 
   return (
     <div>
-        <div className="d-flex justify-content-between"> <h1>Student Management</h1>
+        <div className="d-flex justify-content-between"> 
+          <h1>Student Management</h1>
         <Link to={'/add'} className="btn btn-success">Add</Link>
+        <button className="btn" onClick={handleLogout}>Logout</button>
         </div>
 
       <table className="table table-striped mt-5">

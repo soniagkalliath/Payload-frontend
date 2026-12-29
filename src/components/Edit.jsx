@@ -7,7 +7,7 @@ function Edit() {
     const handleUpdateStudent = async () => {
   try {
     const updatedStudent = await updateStudent(
-      "6b2fe32a444c0669cc3be19e",
+      "6b2fdf89444c0669cc3be14a",
       {
         name: "Anu",
         email: "anu@gmail.com",

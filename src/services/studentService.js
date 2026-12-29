@@ -71,8 +71,7 @@ export async function fetchStudents() {
           id
           name
           email
-          course
-          marks
+          
         }
       }
     }
@@ -102,14 +101,33 @@ export async function fetchStudents() {
 }
 // GET SINGLE STUDENT
 export const getSingleStudent = async (id) => {
+  // const query = `
+  //   query GetStudent($id: String!) {
+  //     Student(id: $id) {
+  //       id
+  //       name
+  //       email
+  //       course
+  //       marks
+  //     }
+  //   }
+  // `;
   const query = `
-    query GetStudent($id: String!) {
+    query GetStudentDetails($id: String!) {
       Student(id: $id) {
         id
         name
         email
-        course
-        marks
+        course {
+          id
+          title
+          duration
+          teacher {
+            id
+            name
+            subject
+          }
+        }
       }
     }
   `;
@@ -226,4 +244,8 @@ export const createStudent = async (studentData) => {
   }
 
   return response.data.data.createStudent;
+};
+export const logout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
 };
